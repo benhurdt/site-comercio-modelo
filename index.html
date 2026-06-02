@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabor & Tradição — Restaurante e Lanchonete</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde: #2d5a27;
+  --verde-claro: #4a8c3f;
+  --dourado: #c9922a;
+  --dourado-claro: #e8b84b;
+  --creme: #faf6ee;
+  --creme-escuro: #f0e8d8;
+  --marrom: #3d2b1a;
+  --texto: #2a1f14;
+  --cinza: #6b5e52;
+  --branco: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--creme);
+  color: var(--texto);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 18px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: transparent;
+  transition: background 0.4s, box-shadow 0.4s;
+}
+nav.scrolled {
+  background: var(--marrom);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 900;
+  color: var(--branco);
+  letter-spacing: 1px;
+}
+.nav-logo span { color: var(--dourado-claro); }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none; font-size: 0.9rem;
+  font-weight: 500; letter-spacing: 0.5px;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--dourado-claro); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--marrom) 0%, #1a3a14 60%, var(--verde) 100%);
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 100px 40px 60px;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-content {
+  max-width: 620px; position: relative; z-index: 2;
+  opacity: 0; transform: translateY(30px);
+  animation: fadeUp 0.9s ease forwards 0.2s;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(201,146,42,0.2);
+  border: 1px solid rgba(201,146,42,0.5);
+  color: var(--dourado-claro);
+  padding: 6px 16px; border-radius: 50px;
+  font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 900; line-height: 1.1;
+  color: var(--branco);
+  margin-bottom: 20px;
+}
+.hero h1 span { color: var(--dourado-claro); display: block; }
+.hero p {
+  font-size: 1.1rem; color: rgba(255,255,255,0.75);
+  line-height: 1.7; margin-bottom: 36px; max-width: 480px;
+}
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--dourado);
+  color: var(--branco);
+  padding: 14px 32px; border-radius: 6px;
+  font-weight: 600; font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.2s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { background: var(--dourado-claro); transform: translateY(-2px); }
+.btn-outline {
+  border: 2px solid rgba(255,255,255,0.4);
+  color: var(--branco);
+  padding: 14px 32px; border-radius: 6px;
+  font-weight: 600; font-size: 1rem;
+  text-decoration: none;
+  transition: border-color 0.3s, background 0.3s;
+}
+.btn-outline:hover { border-color: var(--dourado-claro); background: rgba(201,146,42,0.1); }
+
+.hero-visual {
+  position: absolute; right: -80px; top: 50%;
+  transform: translateY(-50%);
+  width: 520px; height: 520px;
+  opacity: 0; animation: fadeLeft 1s ease forwards 0.5s;
+}
+.hero-circle {
+  width: 100%; height: 100%; border-radius: 50%;
+  border: 2px solid rgba(201,146,42,0.2);
+  position: relative; display: flex; align-items: center; justify-content: center;
+}
+.hero-circle::before {
+  content: '🍽️';
+  font-size: 8rem; filter: drop-shadow(0 0 30px rgba(201,146,42,0.5));
+}
+.hero-circle-inner {
+  position: absolute; inset: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,146,42,0.15);
+  animation: rotate 30s linear infinite;
+}
+
+/* STATS */
+.stats {
+  background: var(--marrom);
+  padding: 40px;
+  display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem; font-weight: 900;
+  color: var(--dourado-claro);
+}
+.stat-label { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 4px; letter-spacing: 0.5px; }
+
+/* SEÇÕES */
+section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+
+.section-label {
+  font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--dourado); margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900; line-height: 1.2;
+  color: var(--marrom); margin-bottom: 16px;
+}
+.section-sub { font-size: 1.05rem; color: var(--cinza); line-height: 1.7; max-width: 560px; }
+
+/* CARDÁPIO */
+.cardapio { background: var(--creme-escuro); padding: 80px 40px; }
+.cardapio-inner { max-width: 1100px; margin: 0 auto; }
+.cardapio-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px; margin-top: 48px;
+}
+.prato-card {
+  background: var(--branco);
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 2px 16px rgba(61,43,26,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.prato-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(61,43,26,0.15); }
+.prato-img {
+  height: 160px; display: flex; align-items: center; justify-content: center;
+  font-size: 4rem;
+}
+.prato-img.verde { background: linear-gradient(135deg, #e8f5e2, #c8e6bc); }
+.prato-img.dourado { background: linear-gradient(135deg, #fef3d8, #fde8a0); }
+.prato-img.marrom { background: linear-gradient(135deg, #f5ede4, #e8d5c0); }
+.prato-body { padding: 20px; }
+.prato-nome { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--marrom); }
+.prato-desc { font-size: 0.85rem; color: var(--cinza); margin: 6px 0 12px; line-height: 1.5; }
+.prato-preco { font-weight: 700; color: var(--dourado); font-size: 1.1rem; }
+
+/* SERVIÇOS / DIFERENCIAIS */
+.diferenciais-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px; margin-top: 48px;
+}
+.diferencial-card {
+  padding: 28px; border-radius: 12px;
+  border: 1px solid rgba(61,43,26,0.1);
+  background: var(--branco);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.diferencial-card:hover { border-color: var(--dourado); box-shadow: 0 4px 20px rgba(201,146,42,0.1); }
+.dif-icon { font-size: 2rem; margin-bottom: 12px; }
+.dif-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--marrom); margin-bottom: 8px; }
+.dif-text { font-size: 0.9rem; color: var(--cinza); line-height: 1.6; }
+
+/* HORÁRIO */
+.horario-wrap { background: var(--marrom); padding: 80px 40px; }
+.horario-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 60px; flex-wrap: wrap; align-items: center; }
+.horario-texto { flex: 1; min-width: 260px; }
+.horario-texto .section-title { color: var(--branco); }
+.horario-texto .section-sub { color: rgba(255,255,255,0.65); }
+.horario-lista { flex: 1; min-width: 260px; }
+.horario-item {
+  display: flex; justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.8);
+  font-size: 0.95rem;
+}
+.horario-item:last-child { border-bottom: none; }
+.horario-dia { font-weight: 600; color: var(--dourado-claro); }
+.horario-fechado { color: rgba(255,255,255,0.3); }
+
+/* DEPOIMENTOS */
+.dep-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px; margin-top: 48px;
+}
+.dep-card {
+  background: var(--branco); border-radius: 12px; padding: 28px;
+  box-shadow: 0 2px 16px rgba(61,43,26,0.07);
+  position: relative;
+}
+.dep-stars { color: var(--dourado); font-size: 1rem; margin-bottom: 12px; }
+.dep-texto { font-size: 0.95rem; color: var(--cinza); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+.dep-autor { font-weight: 600; color: var(--marrom); font-size: 0.9rem; }
+.dep-cargo { font-size: 0.8rem; color: var(--cinza); }
+
+/* CTA */
+.cta-wrap {
+  background: linear-gradient(135deg, var(--verde) 0%, var(--marrom) 100%);
+  padding: 80px 40px; text-align: center;
+}
+.cta-wrap h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--branco); margin-bottom: 16px;
+}
+.cta-wrap p { color: rgba(255,255,255,0.7); font-size: 1.05rem; margin-bottom: 36px; }
+.cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+/* LOCALIZAÇÃO */
+.local-grid { display: flex; gap: 48px; flex-wrap: wrap; margin-top: 48px; }
+.local-info { flex: 1; min-width: 240px; }
+.local-item { display: flex; gap: 14px; margin-bottom: 24px; align-items: flex-start; }
+.local-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+.local-label { font-weight: 600; color: var(--marrom); font-size: 0.9rem; margin-bottom: 4px; }
+.local-val { color: var(--cinza); font-size: 0.9rem; line-height: 1.5; }
+.local-mapa {
+  flex: 1.5; min-width: 260px; height: 260px;
+  background: linear-gradient(135deg, var(--creme-escuro), var(--creme));
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; border: 1px solid rgba(61,43,26,0.1);
+}
+
+/* FOOTER */
+footer {
+  background: #1a1008; padding: 36px 40px;
+  text-align: center; color: rgba(255,255,255,0.4);
+  font-size: 0.85rem;
+}
+footer a { color: var(--dourado-claro); text-decoration: none; }
+
+/* WHATSAPP FLOAT */
+.wpp-float {
+  position: fixed; bottom: 28px; right: 28px; z-index: 200;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: #25d366;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  text-decoration: none;
+  animation: pulse 2.5s ease-in-out infinite;
+  transition: transform 0.2s;
+}
+.wpp-float:hover { transform: scale(1.1); }
+
+/* ANIMAÇÕES */
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeLeft { to { opacity: 0.15; transform: translateY(-50%); } }
+@keyframes rotate { to { transform: rotate(360deg); } }
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+  50% { box-shadow: 0 4px 32px rgba(37,211,102,0.7); }
+}
+
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  nav { padding: 16px 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 90px 20px 60px; }
+  .hero-visual { display: none; }
+  section { padding: 60px 20px; }
+  .stats { gap: 32px; padding: 36px 20px; }
+  .cardapio { padding: 60px 20px; }
+  .horario-wrap { padding: 60px 20px; }
+  .cta-wrap { padding: 60px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">Sabor <span>&</span> Tradição</div>
+  <div class="nav-links">
+    <a href="#cardapio">Cardápio</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#horario">Horário</a>
+    <a href="#contato">Contato</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Desde 1998 · Osório RS</div>
+    <h1>Comida de verdade, <span>feita com carinho</span></h1>
+    <p>Restaurante familiar com pratos caseiros, ambiente acolhedor e atendimento que você não esquece. Almoço, jantar e eventos — tudo com o sabor da tradição.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/5551999999999" class="btn-primary">💬 Reservar mesa</a>
+      <a href="#cardapio" class="btn-outline">Ver cardápio</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-circle">
+      <div class="hero-circle-inner"></div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">25+</div><div class="stat-label">Anos de história</div></div>
+  <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">No Google</div></div>
+  <div class="stat"><div class="stat-num">300+</div><div class="stat-label">Clientes por semana</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Ingredientes frescos</div></div>
+</div>
+
+<!-- CARDÁPIO -->
+<div class="cardapio" id="cardapio">
+  <div class="cardapio-inner">
+    <div class="reveal">
+      <div class="section-label">O que servimos</div>
+      <h2 class="section-title">Nosso cardápio</h2>
+      <p class="section-sub">Pratos preparados diariamente com ingredientes frescos e a receita de sempre.</p>
+    </div>
+    <div class="cardapio-grid">
+      <div class="prato-card reveal">
+        <div class="prato-img verde">🥗</div>
+        <div class="prato-body">
+          <div class="prato-nome">Prato Executivo</div>
+          <div class="prato-desc">Arroz, feijão, salada, proteína do dia e sobremesa. Pronto para você aproveitar o almoço sem pressa.</div>
+          <div class="prato-preco">A partir de R$ 29,90</div>
+        </div>
+      </div>
+      <div class="prato-card reveal">
+        <div class="prato-img dourado">🍖</div>
+        <div class="prato-body">
+          <div class="prato-nome">Churrasco da Casa</div>
+          <div class="prato-desc">Cortes selecionados grelhados na hora, acompanhamento completo e molho da casa.</div>
+          <div class="prato-preco">A partir de R$ 52,00</div>
+        </div>
+      </div>
+      <div class="prato-card reveal">
+        <div class="prato-img marrom">🍝</div>
+        <div class="prato-body">
+          <div class="prato-nome">Massas Artesanais</div>
+          <div class="prato-desc">Massa fresca feita no dia, com molhos tradicionais ou ao alho e óleo. Porção para 2 pessoas.</div>
+          <div class="prato-preco">A partir de R$ 44,00</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:36px;">
+      <a href="https://wa.me/5551999999999" class="btn-primary">Ver cardápio completo no WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- DIFERENCIAIS -->
+<section id="sobre">
+  <div class="reveal">
+    <div class="section-label">Por que nos escolher</div>
+    <h2 class="section-title">Tradição que você sente no primeiro garfo</h2>
+    <p class="section-sub">Mais de 25 anos servindo a região com o mesmo compromisso: comida boa, ambiente limpo e atendimento de qualidade.</p>
+  </div>
+  <div class="diferenciais-grid">
+    <div class="diferencial-card reveal">
+      <div class="dif-icon">🌿</div>
+      <div class="dif-title">Ingredientes frescos</div>
+      <div class="dif-text">Compramos diretamente de produtores locais. Cada prato é preparado com ingredientes do dia.</div>
+    </div>
+    <div class="diferencial-card reveal">
+      <div class="dif-icon">👨‍🍳</div>
+      <div class="dif-title">Receitas da família</div>
+      <div class="dif-text">As mesmas receitas de 1998, passadas de geração em geração. Sem segredo: é amor na panela.</div>
+    </div>
+    <div class="diferencial-card reveal">
+      <div class="dif-icon">🎉</div>
+      <div class="dif-title">Eventos e buffet</div>
+      <div class="dif-text">Casamentos, aniversários, confraternizações. Estrutura completa e cardápio personalizado.</div>
+    </div>
+    <div class="diferencial-card reveal">
+      <div class="dif-icon">🚗</div>
+      <div class="dif-title">Estacionamento grátis</div>
+      <div class="dif-text">Amplo estacionamento no local. Venha de carro sem preocupação.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HORÁRIO -->
+<div class="horario-wrap" id="horario">
+  <div class="horario-inner">
+    <div class="horario-texto reveal">
+      <div class="section-label" style="color:var(--dourado-claro)">Funcionamento</div>
+      <h2 class="section-title">Quando estamos abertos</h2>
+      <p class="section-sub">Reserve sua mesa pelo WhatsApp ou apareça direto — vamos te receber bem.</p>
+      <br>
+      <a href="https://wa.me/5551999999999" class="btn-primary">💬 Reservar agora</a>
+    </div>
+    <div class="horario-lista reveal">
+      <div class="horario-item"><span class="horario-dia">Segunda a Sexta</span><span>11h às 14h · 18h às 22h</span></div>
+      <div class="horario-item"><span class="horario-dia">Sábado</span><span>11h às 23h</span></div>
+      <div class="horario-item"><span class="horario-dia">Domingo</span><span>11h às 15h</span></div>
+      <div class="horario-item"><span class="horario-dia">Feriados</span><span class="horario-fechado">Consultar pelo WhatsApp</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- DEPOIMENTOS -->
+<section>
+  <div class="reveal">
+    <div class="section-label">Quem frequenta</div>
+    <h2 class="section-title">O que nossos clientes dizem</h2>
+  </div>
+  <div class="dep-grid">
+    <div class="dep-card reveal">
+      <div class="dep-stars">★★★★★</div>
+      <div class="dep-texto">"Almoço aqui toda semana. Prato farto, preço justo e aquele feijão que não tem igual. Melhor da cidade."</div>
+      <div class="dep-autor">Carlos Menezes</div>
+      <div class="dep-cargo">Cliente há 8 anos</div>
+    </div>
+    <div class="dep-card reveal">
+      <div class="dep-stars">★★★★★</div>
+      <div class="dep-texto">"Fizemos o aniversário de 15 anos da minha filha aqui. Atendimento impecável, comida deliciosa. Superou todas as expectativas."</div>
+      <div class="dep-autor">Mariana Souza</div>
+      <div class="dep-cargo">Evento em março de 2025</div>
+    </div>
+    <div class="dep-card reveal">
+      <div class="dep-stars">★★★★★</div>
+      <div class="dep-texto">"Vim de passagem e parei aqui por indicação. Voltei no dia seguinte. Ambiente gostoso e comida caseira de verdade."</div>
+      <div class="dep-autor">Roberto Alves</div>
+      <div class="dep-cargo">Turista de Porto Alegre</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-wrap">
+  <h2>Reserve sua mesa agora</h2>
+  <p>Atendemos pelo WhatsApp. Rápido, fácil e sem complicação.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/5551999999999" class="btn-primary">💬 Falar no WhatsApp</a>
+    <a href="#cardapio" class="btn-outline">Ver cardápio</a>
+  </div>
+</div>
+
+<!-- LOCALIZAÇÃO -->
+<section id="contato">
+  <div class="reveal">
+    <div class="section-label">Onde estamos</div>
+    <h2 class="section-title">Como nos encontrar</h2>
+  </div>
+  <div class="local-grid">
+    <div class="local-info">
+      <div class="local-item">
+        <div class="local-icon">📍</div>
+        <div><div class="local-label">Endereço</div><div class="local-val">Rua das Acácias, 450<br>Centro — Osório RS</div></div>
+      </div>
+      <div class="local-item">
+        <div class="local-icon">📞</div>
+        <div><div class="local-label">Telefone / WhatsApp</div><div class="local-val">(51) 99999-9999</div></div>
+      </div>
+      <div class="local-item">
+        <div class="local-icon">📸</div>
+        <div><div class="local-label">Instagram</div><div class="local-val">@sabortradicao</div></div>
+      </div>
+      <div class="local-item">
+        <div class="local-icon">🌐</div>
+        <div><div class="local-label">Google Meu Negócio</div><div class="local-val">Sabor & Tradição · 4.9★ (312 avaliações)</div></div>
+      </div>
+    </div>
+    <div class="local-mapa reveal">🗺️</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Sabor & Tradição · Osório RS &nbsp;|&nbsp; Site desenvolvido por <a href="https://wa.me/5551999999999">Benhur Tecnologia</a></p>
+</footer>
+
+<!-- WHATSAPP FLUTUANTE -->
+<a class="wpp-float" href="https://wa.me/5551999999999" title="Fale no WhatsApp">💬</a>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Reveal on scroll
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
